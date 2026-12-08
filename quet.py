@@ -1,7 +1,8 @@
 """Bảng điểm Thượng Hải Let Go: đọc bài nộp từ Google Form (Sheet xuất CSV) + tự tìm video YouTube theo hashtag,
 kiểm tra hashtag, lấy số liệu công khai, tính điểm, ghi data.json.
 - YouTube: số liệu + hashtag qua YouTube Data API chính thức (cần YT_API_KEY).
-- TikTok: kiểm tra hashtag qua TikTok oEmbed chính thức; số liệu do BTC điền vào cột trong Sheet.
+- TikTok: ngày đăng tự đọc từ mã video; hashtag đọc qua TikTok oEmbed nếu TikTok còn trả caption,
+  nếu không thì chờ BTC/Claude đánh dấu cột "TikTok đủ hashtag"; số liệu điền vào cột trong Sheet.
 - Facebook: hashtag và số liệu do BTC điền vào cột trong Sheet.
 Chạy: YT_API_KEY=... python quet.py"""
 import csv, io, json, os, re, sys, unicodedata, urllib.parse, urllib.request
@@ -45,6 +46,18 @@ def yt_id(link):
 def tags(chu):
     return set(t.lower() for t in re.findall(r"#\w+", chu or ""))
 
+CO = ("co", "có", "x", "ok", "1", "yes", "true", "đủ", "du")
+
+def tt_luc(link):
+    """Giờ đăng TikTok: 32 bit đầu của mã video là thời điểm đăng (Unix)."""
+    m = re.search(r"/(?:video|photo)/(\d{15,})", link or "")
+    return datetime.fromtimestamp(int(m.group(1)) >> 32, timezone.utc) if m else None
+
+def ngoai_gio(cfg, luc):
+    if not luc: return []
+    tu, chot = datetime.fromisoformat(cfg["tu_ngay"]), datetime.fromisoformat(cfg["chot"])
+    return [] if tu <= luc <= chot else ["(đăng ngoài thời gian thi)"]
+
 def thieu_tag(cfg, chu):
     co = tags(chu)
     return [h for h in cfg["hashtag"] if h.lower() not in co]
@@ -63,7 +76,7 @@ def doc_form(cfg, lay=lay):
             yt=cot(r, "link youtube"), tt=cot(r, "link tiktok"), fb=cot(r, "link facebook"),
             tt_so=[so(cot(r, x + " tiktok")) for x in ("chia se", "binh luan", "like", "xem")],
             fb_so=[so(cot(r, x + " facebook")) for x in ("chia se", "binh luan", "like", "xem")],
-            fb_ok=cot(r, "facebook du hashtag").lower() in ("co", "có", "x", "ok", "1", "yes", "true"),
+            fb_ok=cot(r, "facebook du hashtag").lower() in CO, tt_ok=cot(r, "tiktok du hashtag").lower() in CO,
             loai=cot(r, "loai").strip(), loai_ly_do=cot(r, "ly do loai")))
     return out
 
@@ -91,7 +104,7 @@ def yt_tim(cfg, yt=yt):
 def tiktok_caption(link, lay=lay):
     try:
         j = json.loads(lay("https://www.tiktok.com/oembed?url=" + urllib.parse.quote(link, safe="")))
-        return j.get("title", ""), j.get("author_name", "")
+        return (j.get("title") or None), j.get("author_name", "")  # TikTok đã bỏ caption khỏi oEmbed (12/2026)
     except Exception:
         return None, ""
 
@@ -122,8 +135,11 @@ def dung(cfg, form, yt_data, tim_ids, cu, tiktok=tiktok_caption):
             kenh.append(kenh_tay("YouTube", f["yt"], f["don_vi"], [0, 0, 0, 0], ["(link không đọc được)"]))
         if f["tt"]:
             cap, tac_gia = tiktok(f["tt"])
-            th = ["(chưa đọc được caption)"] if cap is None else thieu_tag(cfg, cap)
-            kenh.append(kenh_tay("TikTok", f["tt"], tac_gia or f["don_vi"], f["tt_so"], th))
+            th = [] if f["tt_ok"] else (thieu_tag(cfg, cap) if cap else ["(chờ kiểm tra hashtag)"])
+            luc = tt_luc(f["tt"])
+            c = kenh_tay("TikTok", f["tt"], tac_gia or f["don_vi"], f["tt_so"], th + ngoai_gio(cfg, luc))
+            if luc: c["luc"] = luc.astimezone(VN).strftime("%d/%m %H:%M")
+            kenh.append(c)
         if f["fb"]:
             kenh.append(kenh_tay("Facebook", f["fb"], f["don_vi"], f["fb_so"], [] if f["fb_ok"] else ["(BTC chưa xác nhận hashtag)"]))
         if not kenh: continue
