@@ -1,8 +1,8 @@
 {
- "cap_nhat": "2026-12-08T20:52:07+07:00",
+ "cap_nhat": "2026-12-08T23:01:55+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
-  "#ThuongHaiLetGo"
+  "#bimbung"
  ],
  "tvc": [
   {
@@ -19,16 +19,18 @@
      "cmt": 0,
      "like": 0,
      "view": 276,
-     "thieu": []
+     "thieu": [
+      "#bimbung"
+     ]
     }
    ],
    "share": 0,
    "cmt": 0,
    "like": 0,
-   "view": 276,
-   "diem": 2,
-   "hop_le": true,
-   "chinh_thuc": 2,
+   "view": 0,
+   "diem": 0,
+   "hop_le": false,
+   "chinh_thuc": 0,
    "loai": false,
    "phu": false,
    "khong_hang": false,
@@ -55,7 +57,9 @@
      "cmt": 0,
      "like": 0,
      "view": 0,
-     "thieu": []
+     "thieu": [
+      "(chưa xác nhận hashtag)"
+     ]
     }
    ],
    "share": 0,
@@ -63,7 +67,7 @@
    "like": 0,
    "view": 0,
    "diem": 0,
-   "hop_le": true,
+   "hop_le": false,
    "chinh_thuc": 0,
    "loai": false,
    "phu": false,
