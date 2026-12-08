@@ -11,7 +11,9 @@
   "tiktok_actor": "clockworks~tiktok-hashtag-scraper",
   "facebook_actor": "apify~facebook-hashtag-scraper",
   "so_bai": 25,
-  "moi_gio": 12
+  "moi_gio": 12,
+  "tiktok_link_actor": "clockworks~tiktok-video-scraper",
+  "so_link_toi_da": 30
  },
  "ai_kiem_anh": true,
  "ai_model": "claude-opus-5-5",
