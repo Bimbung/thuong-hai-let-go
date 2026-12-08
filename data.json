@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-08T20:43:55+07:00",
+ "cap_nhat": "2026-12-08T20:52:07+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#ThuongHaiLetGo"
@@ -37,6 +37,42 @@
     "rac": 0,
     "clone": 0,
     "ghi_chu": "YouTube: AI chưa kiểm ảnh"
+   },
+   "tang": 0,
+   "co": false
+  },
+  {
+   "ma": "f-https://www.facebook.com/photo/?fbid=122270696390120177",
+   "don_vi": "Nguyễn Nam Phong",
+   "noi_dung": "#ThuongHaiLetGo (bài thử, ảnh)",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Nguyễn Nam Phong",
+     "link": "https://www.facebook.com/photo/?fbid=122270696390120177",
+     "luc": "",
+     "share": 0,
+     "cmt": 0,
+     "like": 0,
+     "view": 0,
+     "thieu": []
+    }
+   ],
+   "share": 0,
+   "cmt": 0,
+   "like": 0,
+   "view": 0,
+   "diem": 0,
+   "hop_le": true,
+   "chinh_thuc": 0,
+   "loai": false,
+   "phu": false,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
    },
    "tang": 0,
    "co": false
