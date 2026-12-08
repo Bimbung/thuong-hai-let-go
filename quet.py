@@ -345,7 +345,8 @@ def quet_apify(cfg, kho, bay_gio, token, apify=apify, ep=False):
             ds = [b for b in (doi(it) for it in tho) if b]
             ds = [b for b in ds if not thieu_tag(cfg, b["chu"])]  # trang hashtag có cả bài na ná, chỉ giữ bài đúng hashtag
             cap_nhat(kho, ds, bay_gio, cfg)
-            kho["quet_cuoi"][nt] = bay_gio.isoformat(timespec="seconds")
+            if len(tho) < ap.get("so_bai", 50) or len(ds) < len(tho):  # đã thấy hết bài đúng hashtag thì mới xét bài biến mất
+                kho["quet_cuoi"][nt] = bay_gio.isoformat(timespec="seconds")
             kq[nt] = f"{len(ds)} bài đúng hashtag (Apify trả {len(tho)} mục)" + (f", báo: {loi[0][:150]}" if loi else "")
         except Exception as e:
             kq[nt] = "lỗi: " + str(e)[:200]
