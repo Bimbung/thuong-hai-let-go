@@ -1,13 +1,12 @@
 {
- "cap_nhat": "2026-12-08T18:34:54+07:00",
+ "cap_nhat": "2026-12-08T19:54:56+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#ThuongHaiLetGo"
  ],
- "link_form": "https://docs.google.com/forms/d/e/1FAIpQLSfSkYZO0jkCZXahFJ9BC_jAynkzUNahFEdNlhjtDouC-LxC_w/viewform",
  "tvc": [
   {
-   "ma": "f-https://youtube.com/shorts/MWhfljoGvbE",
+   "ma": "f-https://www.youtube.com/watch?v=MWhfljoGvbE",
    "don_vi": "Bimbung",
    "noi_dung": "Thượng Hải Let Go – Hành trình mùa thu",
    "kenh": [
@@ -19,28 +18,28 @@
      "share": 0,
      "cmt": 0,
      "like": 0,
-     "view": 12,
+     "view": 276,
      "thieu": []
     }
    ],
    "share": 0,
    "cmt": 0,
    "like": 0,
-   "view": 12,
-   "diem": 0,
+   "view": 276,
+   "diem": 2,
    "hop_le": true,
-   "chinh_thuc": 0,
+   "chinh_thuc": 2,
    "loai": false,
    "phu": false,
+   "khong_hang": false,
    "hau_kiem": {
     "da_kiem": false,
     "rac": 0,
     "clone": 0,
-    "ghi_chu": ""
+    "ghi_chu": "YouTube: AI chưa kiểm ảnh"
    },
    "tang": 0,
-   "co": false,
-   "khong_hang": false
+   "co": false
   }
  ]
 }
