@@ -86,6 +86,9 @@ def tt_luc(link):  # 32 bit đầu của mã video TikTok là giờ đăng
     i = tt_id(link)
     return datetime.fromtimestamp(int(i) >> 32, timezone.utc) if i else None
 
+def la_anh(link):  # bài ảnh (không phải video) thì không phải TVC
+    return bool(re.search(r"/photos?/|/photo\.php|/photo\?|/photo$", link or ""))
+
 def yt_thoi_luong(s):
     m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", s or "")
     if not m: return None
@@ -226,6 +229,7 @@ def ly_do_loai(cfg, b, ai, quet_cuoi):
     luc = tg(b.get("luc")) or (tt_luc(b["link"]) if b["nen_tang"] == "TikTok" else None)
     if luc and not trong_han(cfg, luc): th.append("(đăng ngoài thời gian thi)")
     if b.get("chia_se_lai"): th.append("(chia sẻ lại bài người khác)")
+    if la_anh(b.get("link")): th.append("(bài ảnh, không phải video TVC)")
     if b.get("mat"): th.append("(không còn công khai)")
     elif quet_cuoi and b.get("thay_cuoi") and tg(quet_cuoi) - tg(b["thay_cuoi"]) > timedelta(hours=cfg.get("mat_sau_gio", 26)):
         th.append("(không còn công khai hoặc đã bỏ hashtag)")
@@ -285,6 +289,7 @@ def dung(cfg, kho, sheet, bay_gio, diem_cu=None):
             th = [] if ok else ["(chưa xác nhận hashtag)"]
             luc = tt_luc(link) if nt == "TikTok" else None
             if luc and not trong_han(cfg, luc): th.append("(đăng ngoài thời gian thi)")
+            if la_anh(link): th.append("(bài ảnh, không phải video TVC)")
             kenh.append(kenh_ra(nt, g["don_vi"], link, luc, s, th))
         if not kenh: continue
         ma = "f-" + kenh[0]["link"]
