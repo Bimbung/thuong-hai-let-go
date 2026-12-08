@@ -1,31 +1,31 @@
 {
- "cap_nhat": "2026-12-08T23:11:54+07:00",
+ "cap_nhat": "2026-12-08T23:35:08+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#bimbung"
  ],
  "tvc": [
   {
-   "ma": "f-https://www.tiktok.com/@nohello06/photo/7716930783860002056",
+   "ma": "f-https://www.tiktok.com/@nohello06/video/7716930783860002056",
    "don_vi": "nohello (@nohello06)",
    "noi_dung": "#bimbung (ảnh Thượng Hải)",
    "kenh": [
     {
      "nen_tang": "TikTok",
-     "nguoi_dang": "nohello (@nohello06)",
-     "link": "https://www.tiktok.com/@nohello06/photo/7716930783860002056",
+     "nguoi_dang": "nohello",
+     "link": "https://www.tiktok.com/@nohello06/video/7716930783860002056",
      "luc": "08/12 20:52",
      "share": 1,
      "cmt": 0,
      "like": 1,
-     "view": 0,
+     "view": 49,
      "thieu": []
     }
    ],
    "share": 1,
    "cmt": 0,
    "like": 1,
-   "view": 0,
+   "view": 49,
    "diem": 4,
    "hop_le": true,
    "chinh_thuc": 4,
@@ -36,7 +36,7 @@
     "da_kiem": false,
     "rac": 0,
     "clone": 0,
-    "ghi_chu": ""
+    "ghi_chu": "TikTok: AI chưa kiểm ảnh"
    },
    "tang": 0,
    "co": false
