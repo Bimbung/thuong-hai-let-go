@@ -1,7 +1,7 @@
 name: Quet bai du thi moi gio
 on:
   schedule:
-    - cron: "7 * * * *"   # mỗi giờ, phút thứ 7
+    - cron: "23 * * * *"  # mỗi giờ, phút thứ 23
   workflow_dispatch: {}   # cho phép bấm chạy tay
 permissions:
   contents: write
