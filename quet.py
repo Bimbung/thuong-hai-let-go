@@ -113,7 +113,7 @@ def yt_chi_tiet(ids, yt=yt):
     out = []
     ids = list(dict.fromkeys(i for i in ids if i))
     for i in range(0, len(ids), 50):
-        out += yt("videos", part="snippet,statistics,contentDetails", id=",".join(ids[i:i + 50]), maxResults=50).get("items", [])
+        out += yt("videos", part="snippet,statistics,contentDetails", id=",".join(ids[i:i + 50])).get("items", [])
     return out
 
 def tu_youtube(v):
@@ -330,20 +330,23 @@ def quet_youtube(cfg, kho, bay_gio):
     kho["quet_cuoi"]["YouTube"] = bay_gio.isoformat(timespec="seconds")
     return len(ct)
 
-def quet_apify(cfg, kho, bay_gio, token, apify=apify):
+def quet_apify(cfg, kho, bay_gio, token, apify=apify, ep=False):
     ap, tag, kq = cfg.get("apify", {}), cfg["hashtag"][0].lstrip("#"), {}
     viec = (("TikTok", ap.get("tiktok_actor"), {"hashtags": [tag], "resultsPerPage": ap.get("so_bai", 50), "shouldDownloadCovers": False,
              "shouldDownloadVideos": False, "shouldDownloadSlideshowImages": False, "shouldDownloadSubtitles": False}, tu_tiktok),
             ("Facebook", ap.get("facebook_actor"), {"keywordList": [tag], "resultsLimit": ap.get("so_bai", 50)}, tu_facebook))
     for nt, actor, dau_vao, doi in viec:
-        if not (token and actor and den_luc(kho, nt, ap.get("moi_gio", 6), bay_gio)): continue
+        if not (token and actor and (ep or den_luc(kho, nt, ap.get("moi_gio", 6), bay_gio))): continue
         kho["lan_goi"][nt] = bay_gio.isoformat(timespec="seconds")
         try:
-            ds = [b for b in (doi(it) for it in apify(actor, dau_vao, token)) if b]
+            tho = apify(actor, dau_vao, token)
+            loi = [str(it.get("error") or it.get("errorDescription")) for it in tho
+                   if isinstance(it, dict) and (it.get("error") or it.get("errorDescription"))]
+            ds = [b for b in (doi(it) for it in tho) if b]
             ds = [b for b in ds if not thieu_tag(cfg, b["chu"])]  # trang hashtag có cả bài na ná, chỉ giữ bài đúng hashtag
             cap_nhat(kho, ds, bay_gio, cfg)
             kho["quet_cuoi"][nt] = bay_gio.isoformat(timespec="seconds")
-            kq[nt] = len(ds)
+            kq[nt] = f"{len(ds)} bài đúng hashtag (Apify trả {len(tho)} mục)" + (f", báo: {loi[0][:150]}" if loi else "")
         except Exception as e:
             kq[nt] = "lỗi: " + str(e)[:200]
     return kq
@@ -356,8 +359,11 @@ def main():
     bay_gio = datetime.now(VN)
     if os.environ.get("YT_API_KEY"):
         try: print("YouTube:", quet_youtube(cfg, kho, bay_gio), "video")
-        except Exception as e: print("YouTube lỗi:", e)
-    print("Apify:", quet_apify(cfg, kho, bay_gio, os.environ.get("APIFY_TOKEN")))
+        except Exception as e:
+            chi_tiet = e.read().decode("utf-8", "replace")[:300] if hasattr(e, "read") else ""
+            print("YouTube lỗi:", e, chi_tiet)
+    ep = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"  # bấm chạy tay: quét Apify ngay, không chờ 6 giờ
+    print("Apify:", quet_apify(cfg, kho, bay_gio, os.environ.get("APIFY_TOKEN"), ep=ep))
     try: sheet = doc_sheet(cfg)
     except Exception as e: sheet = []; print("Sheet lỗi:", e)
     if os.environ.get("ANTHROPIC_API_KEY") and cfg.get("ai_kiem_anh", True):
