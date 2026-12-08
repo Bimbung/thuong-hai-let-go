@@ -315,33 +315,36 @@ def den_luc(kho, nt, moi_gio, bay_gio):
     cuoi = tg(kho["lan_goi"].get(nt))
     return not cuoi or bay_gio - cuoi >= timedelta(hours=moi_gio, minutes=-10)
 
-def cap_nhat(kho, ds, bay_gio, cfg):
+def cap_nhat(kho, ds, bay_gio, cfg, luu_het=False):
     for b in ds:
         cu = kho["bai"].get(b["khoa"])
-        if cu is None and thieu_tag(cfg, b.get("chu")): continue  # bài lạ không có hashtag: không lưu
+        if cu is None and thieu_tag(cfg, b.get("chu")) and not luu_het: continue  # bài lạ không có hashtag: không lưu
         cu = cu or {}
         b["tung_hop_le"] = cu.get("tung_hop_le") or not thieu_tag(cfg, b.get("chu"))
         b["thay_dau"] = cu.get("thay_dau") or bay_gio.isoformat(timespec="seconds")
         b["thay_cuoi"] = bay_gio.isoformat(timespec="seconds")
         kho["bai"][b["khoa"]] = b
 
-def quet_youtube(cfg, kho, bay_gio):
+def quet_youtube(cfg, kho, bay_gio, them=()):
     cu = [k.split(":", 1)[1] for k, b in kho["bai"].items() if b["nen_tang"] == "YouTube"]
-    ct = yt_chi_tiet(yt_tim(cfg) + cu)
+    them = {i for i in them if i and i not in cu}  # link YouTube thí sinh/BTC gửi qua Sheet
+    ct = yt_chi_tiet(yt_tim(cfg) + cu + sorted(them))
     thay = {v["id"] for v in ct}
     for i in cu:
         if i not in thay: kho["bai"]["YouTube:" + i]["mat"] = True  # bị xoá hoặc chuyển riêng tư
-    cap_nhat(kho, [tu_youtube(v) for v in ct], bay_gio, cfg)
+    cap_nhat(kho, [tu_youtube(v) for v in ct if v["id"] not in them], bay_gio, cfg)
+    cap_nhat(kho, [tu_youtube(v) for v in ct if v["id"] in them], bay_gio, cfg, luu_het=True)
     kho["quet_cuoi"]["YouTube"] = bay_gio.isoformat(timespec="seconds")
     return len(ct)
 
-def quet_apify(cfg, kho, bay_gio, token, apify=apify, ep=False):
+def quet_apify(cfg, kho, bay_gio, token, apify=apify, ep=False, tt_links=()):
     ap, tag, kq = cfg.get("apify", {}), cfg["hashtag"][0].lstrip("#"), {}
     viec = (("TikTok", ap.get("tiktok_actor"), {"hashtags": [tag], "resultsPerPage": ap.get("so_bai", 50), "shouldDownloadCovers": False,
              "shouldDownloadVideos": False, "shouldDownloadSlideshowImages": False, "shouldDownloadSubtitles": False}, tu_tiktok),
             ("Facebook", ap.get("facebook_actor"), {"keywordList": [tag], "resultsLimit": ap.get("so_bai", 50)}, tu_facebook))
+    den = {nt: bool(token and actor and (ep or den_luc(kho, nt, ap.get("moi_gio", 6), bay_gio))) for nt, actor, _, _ in viec}
     for nt, actor, dau_vao, doi in viec:
-        if not (token and actor and (ep or den_luc(kho, nt, ap.get("moi_gio", 6), bay_gio))): continue
+        if not den[nt]: continue
         kho["lan_goi"][nt] = bay_gio.isoformat(timespec="seconds")
         try:
             tho = apify(actor, dau_vao, token)
@@ -355,6 +358,27 @@ def quet_apify(cfg, kho, bay_gio, token, apify=apify, ep=False):
             kq[nt] = f"{len(ds)} bài đúng hashtag (Apify trả {len(tho)} mục)" + (f", báo: {loi[0][:150]}" if loi else "")
         except Exception as e:
             kq[nt] = "lỗi: " + str(e)[:200]
+    # TikTok theo link: trang hashtag của TikTok hay chưa hiện bài mới, nên mở thẳng từng bài đã biết link
+    # (link thí sinh/BTC gửi qua Sheet, và bài đã lưu mà lượt này trang hashtag không hiện)
+    # Mỗi lượt chỉ mở link MỚI (chưa lưu, chưa thử trong moi_gio giờ); đến hạn quét TikTok thì mở lại tất cả để cập nhật số liệu.
+    luc = bay_gio.isoformat(timespec="seconds")
+    da_thay = {k for k, b in kho["bai"].items() if b.get("thay_cuoi") == luc}
+    thu = kho.setdefault("thu_link", {})
+    links = [l.split("?")[0] for l in tt_links] + [b["link"] for b in kho["bai"].values() if b["nen_tang"] == "TikTok"]
+    links = [l for l in dict.fromkeys(l for l in links if tt_id(l)) if "TikTok:" + tt_id(l) not in da_thay]
+    links = [l for l in links if den.get("TikTok") or ("TikTok:" + tt_id(l) not in kho["bai"]
+             and (not tg(thu.get(tt_id(l))) or bay_gio - tg(thu.get(tt_id(l))) >= timedelta(hours=ap.get("moi_gio", 6), minutes=-10)))]
+    links = links[:ap.get("so_link_toi_da", 30)]
+    if token and links and ap.get("tiktok_link_actor"):
+        for l in links: thu[tt_id(l)] = luc
+        try:
+            tho = apify(ap["tiktok_link_actor"], {"postURLs": links, "shouldDownloadCovers": False, "shouldDownloadVideos": False,
+                                                   "shouldDownloadSlideshowImages": False, "shouldDownloadSubtitles": False}, token)
+            ds = [b for b in (tu_tiktok(it) for it in tho) if b]
+            cap_nhat(kho, ds, bay_gio, cfg, luu_het=True)
+            kq["TikTok theo link"] = f"{len(ds)}/{len(links)} bài"
+        except Exception as e:
+            kq["TikTok theo link"] = "lỗi: " + str(e)[:200]
     return kq
 
 def main():
@@ -363,15 +387,15 @@ def main():
     kho = doc("kho.json", {})
     for k in ("bai", "ai", "quet_cuoi", "lan_goi"): kho.setdefault(k, {})
     bay_gio = datetime.now(VN)
+    try: sheet = doc_sheet(cfg)
+    except Exception as e: sheet = []; print("Sheet lỗi:", e)
     if os.environ.get("YT_API_KEY"):
-        try: print("YouTube:", quet_youtube(cfg, kho, bay_gio), "video")
+        try: print("YouTube:", quet_youtube(cfg, kho, bay_gio, them=[yt_id(s["yt"]) for s in sheet]), "video")
         except Exception as e:
             chi_tiet = e.read().decode("utf-8", "replace")[:300] if hasattr(e, "read") else ""
             print("YouTube lỗi:", e, chi_tiet)
     ep = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"  # bấm chạy tay: quét Apify ngay, không chờ 6 giờ
-    print("Apify:", quet_apify(cfg, kho, bay_gio, os.environ.get("APIFY_TOKEN"), ep=ep))
-    try: sheet = doc_sheet(cfg)
-    except Exception as e: sheet = []; print("Sheet lỗi:", e)
+    print("Apify:", quet_apify(cfg, kho, bay_gio, os.environ.get("APIFY_TOKEN"), ep=ep, tt_links=[s["tt"] for s in sheet]))
     if os.environ.get("ANTHROPIC_API_KEY") and cfg.get("ai_kiem_anh", True):
         dem = 0  # mỗi bài kiểm 01 lần, tối đa ai_toi_da bài mỗi lượt
         for k, b in kho["bai"].items():
