@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-09T21:59:54+07:00",
+ "cap_nhat": "2026-12-09T22:03:08+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#bimbung"
@@ -39,6 +39,42 @@
     "ghi_chu": ""
    },
    "tang": 0,
+   "co": false
+  },
+  {
+   "ma": "f-https://www.facebook.com/reel/1681253580203856/",
+   "don_vi": "Bui Van Ha",
+   "noi_dung": "Hi Shang Hai – Hành trình famtrip HAN PGV với Sun PhuQuoc Airways",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Bui Van Ha",
+     "link": "https://www.facebook.com/reel/1681253580203856/",
+     "luc": "29/11 12:21",
+     "share": 0,
+     "cmt": 15,
+     "like": 0,
+     "view": 0,
+     "thieu": []
+    }
+   ],
+   "share": 0,
+   "cmt": 15,
+   "like": 0,
+   "view": 0,
+   "diem": 30,
+   "hop_le": true,
+   "chinh_thuc": 30,
+   "loai": false,
+   "phu": false,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 30,
    "co": false
   },
   {
@@ -283,44 +319,6 @@
    "chinh_thuc": 1,
    "loai": false,
    "phu": true,
-   "khong_hang": false,
-   "hau_kiem": {
-    "da_kiem": false,
-    "rac": 0,
-    "clone": 0,
-    "ghi_chu": ""
-   },
-   "tang": 0,
-   "co": false
-  },
-  {
-   "ma": "f-https://www.facebook.com/reel/1681253580203856/",
-   "don_vi": "Bui Van Ha",
-   "noi_dung": "Hi Shang Hai – Hành trình famtrip HAN PGV với Sun PhuQuoc Airways",
-   "kenh": [
-    {
-     "nen_tang": "Facebook",
-     "nguoi_dang": "Bui Van Ha",
-     "link": "https://www.facebook.com/reel/1681253580203856/",
-     "luc": "29/11 12:21",
-     "share": 0,
-     "cmt": 15,
-     "like": 0,
-     "view": 0,
-     "thieu": [
-      "(đã gỡ bài hoặc chuyển riêng tư)"
-     ]
-    }
-   ],
-   "share": 0,
-   "cmt": 0,
-   "like": 0,
-   "view": 0,
-   "diem": 0,
-   "hop_le": false,
-   "chinh_thuc": 0,
-   "loai": false,
-   "phu": false,
    "khong_hang": false,
    "hau_kiem": {
     "da_kiem": false,
