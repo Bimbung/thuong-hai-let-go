@@ -1,20 +1,20 @@
-name: Quet bai du thi moi gio
-run-name: ${{ inputs.mot_luot && 'Quet 1 luot (Claude goi)' || 'Quet moi gio (chuoi 4 luot)' }}
-# Mỗi lần chạy quét 4 lượt cách nhau 1 giờ rồi tự gọi lần chạy tiếp theo, nên vẫn quét mỗi giờ
+name: Quet bai du thi 10 phut
+run-name: ${{ inputs.mot_luot && 'Quet 1 luot (Claude goi)' || 'Quet 10 phut/lan (chuoi 30 luot)' }}
+# Mỗi lần chạy quét 30 lượt cách nhau 10 phút (5 giờ) rồi tự gọi lần chạy tiếp theo, nên vẫn quét 10 phút/lần
 # kể cả khi lịch "schedule" của GitHub bị trễ hoặc bỏ lượt. Lịch "schedule" chỉ còn là dự phòng.
-# Song song: sau mỗi lượt tìm của Claude (khoảng phút 41), Claude chạy workflow với "mot_luot" để bảng
-# cập nhật thêm 1 lần mà không cắt chuỗi đang chạy.
+# Song song: sau lượt tìm của Claude có thêm bài, Claude chạy workflow với "mot_luot" để bảng
+# cập nhật ngay mà không cắt chuỗi đang chạy.
 on:
   schedule:
     - cron: "23 */6 * * *"  # dự phòng: nếu chuỗi tự chạy bị đứt thì lịch này khởi động lại
-  workflow_dispatch:         # bấm Run workflow: quét ngay rồi tiếp tục mỗi giờ
+  workflow_dispatch:         # bấm Run workflow: quét ngay rồi tiếp tục 10 phút/lần
     inputs:
       apify_ngay:
         description: "Quét trang hashtag TikTok bằng Apify ngay (tốn credit Apify)"
         type: boolean
         default: false
       mot_luot:
-        description: "Chỉ quét 1 lượt, không khởi động lại chuỗi mỗi giờ (Claude dùng sau mỗi lượt tìm)"
+        description: "Chỉ quét 1 lượt, không khởi động lại chuỗi 10 phút/lần (Claude dùng sau lượt tìm có thêm bài)"
         type: boolean
         default: false
   repository_dispatch:
@@ -27,14 +27,14 @@ concurrency:
 jobs:
   quet:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q anthropic
-      - name: Quet moi gio
+      - name: Quet 10 phut/lan
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "bang-diem-bot"
           git config user.email "bot@users.noreply.github.com"
-          so_luot=4; [ "$MOT_LUOT" = "true" ] && so_luot=1
+          so_luot=30; [ "$MOT_LUOT" = "true" ] && so_luot=1
           luu() {  # đẩy số liệu; nếu lượt quét khác vừa đẩy trước thì lấy bản mới nhất và quét lại trên đó
             for t in 1 2 3; do
               git add data.json kho.json
@@ -61,7 +61,7 @@ jobs:
             python quet.py || echo "quet.py lỗi ở lượt $i"
             luu
             APIFY_NGAY=false
-            con=$(( 3600 - ($(date +%s) - bat_dau) ))
+            con=$(( 600 - ($(date +%s) - bat_dau) ))
             if [ $i -lt $so_luot ] && [ $con -gt 0 ]; then sleep $con; fi
           done
       - name: Tu chay tiep
