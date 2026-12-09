@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-09T12:59:39+07:00",
+ "cap_nhat": "2026-12-09T13:12:18+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#bimbung"
@@ -14,7 +14,7 @@
      "nen_tang": "Facebook",
      "nguoi_dang": "Bui Van Ha",
      "link": "https://www.facebook.com/reel/1681253580203856/",
-     "luc": "",
+     "luc": "29/11 12:21",
      "share": 0,
      "cmt": 15,
      "like": 0,
@@ -37,42 +37,6 @@
     "rac": 0,
     "clone": 0,
     "ghi_chu": ""
-   },
-   "tang": 0,
-   "co": false
-  },
-  {
-   "ma": "f-https://www.tiktok.com/@nohello06/video/7716930783860002056",
-   "don_vi": "nohello (@nohello06)",
-   "noi_dung": "#bimbung (ảnh Thượng Hải)",
-   "kenh": [
-    {
-     "nen_tang": "TikTok",
-     "nguoi_dang": "nohello",
-     "link": "https://www.tiktok.com/@nohello06/video/7716930783860002056",
-     "luc": "08/12 20:52",
-     "share": 8,
-     "cmt": 0,
-     "like": 1,
-     "view": 187,
-     "thieu": []
-    }
-   ],
-   "share": 8,
-   "cmt": 0,
-   "like": 1,
-   "view": 187,
-   "diem": 26,
-   "hop_le": true,
-   "chinh_thuc": 26,
-   "loai": false,
-   "phu": false,
-   "khong_hang": false,
-   "hau_kiem": {
-    "da_kiem": false,
-    "rac": 0,
-    "clone": 0,
-    "ghi_chu": "TikTok: AI chưa kiểm ảnh"
    },
    "tang": 0,
    "co": false
@@ -108,7 +72,7 @@
     "da_kiem": false,
     "rac": 0,
     "clone": 0,
-    "ghi_chu": "TikTok: AI chưa kiểm ảnh"
+    "ghi_chu": ""
    },
    "tang": 0,
    "co": false
@@ -146,7 +110,7 @@
     "da_kiem": false,
     "rac": 0,
     "clone": 0,
-    "ghi_chu": "YouTube: AI chưa kiểm ảnh"
+    "ghi_chu": ""
    },
    "tang": 0,
    "co": false
@@ -167,6 +131,82 @@
      "view": 0,
      "thieu": [
       "(đã gỡ bài hoặc chuyển riêng tư)"
+     ]
+    }
+   ],
+   "share": 0,
+   "cmt": 0,
+   "like": 0,
+   "view": 0,
+   "diem": 0,
+   "hop_le": false,
+   "chinh_thuc": 0,
+   "loai": false,
+   "phu": false,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 0,
+   "co": false
+  },
+  {
+   "ma": "f-https://www.tiktok.com/@nohello06/video/7716930783860002056",
+   "don_vi": "nohello (@nohello06)",
+   "noi_dung": "#bimbung (ảnh Thượng Hải)",
+   "kenh": [
+    {
+     "nen_tang": "TikTok",
+     "nguoi_dang": "nohello",
+     "link": "https://www.tiktok.com/@nohello06/video/7716930783860002056",
+     "luc": "08/12 20:52",
+     "share": 8,
+     "cmt": 0,
+     "like": 1,
+     "view": 187,
+     "thieu": [
+      "(đã gỡ bài hoặc chuyển riêng tư)"
+     ]
+    }
+   ],
+   "share": 0,
+   "cmt": 0,
+   "like": 0,
+   "view": 0,
+   "diem": 0,
+   "hop_le": false,
+   "chinh_thuc": 0,
+   "loai": false,
+   "phu": false,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 0,
+   "co": false
+  },
+  {
+   "ma": "f-https://www.facebook.com/buigia.hung.5832/posts/pfbid032ww2vYptr6wCZehkPfNGngU5pr5vCLibSbt7U9e7LUJuwkfFTdR9BReeLsMrm17Xl",
+   "don_vi": "Hưng Bùi",
+   "noi_dung": "#bimbung (chia sẻ lại bài của mình trong nhóm giày bóng rổ)",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Hưng Bùi",
+     "link": "https://www.facebook.com/buigia.hung.5832/posts/pfbid032ww2vYptr6wCZehkPfNGngU5pr5vCLibSbt7U9e7LUJuwkfFTdR9BReeLsMrm17Xl",
+     "luc": "05/07 12:45",
+     "share": 0,
+     "cmt": 0,
+     "like": 0,
+     "view": 0,
+     "thieu": [
+      "(đăng ngoài thời gian thi)"
      ]
     }
    ],
