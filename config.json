@@ -9,11 +9,13 @@
  "so_hang": 10,
  "apify": {
   "tiktok_actor": "clockworks~tiktok-hashtag-scraper",
-  "facebook_actor": "apify~facebook-hashtag-scraper",
-  "so_bai": 25,
-  "moi_gio": 12,
+  "facebook_actor": "",
+  "so_bai": 20,
+  "moi_gio": 24,
   "tiktok_link_actor": "clockworks~tiktok-video-scraper",
-  "so_link_toi_da": 30
+  "so_link_toi_da": 30,
+  "lam_moi_link_gio": 12,
+  "thu_lai_gio": 6
  },
  "ai_kiem_anh": true,
  "ai_model": "claude-opus-5-5",
