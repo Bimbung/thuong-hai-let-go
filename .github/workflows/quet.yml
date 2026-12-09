@@ -1,6 +1,9 @@
 name: Quet bai du thi moi gio
+run-name: ${{ inputs.mot_luot && 'Quet 1 luot (Claude goi)' || 'Quet moi gio (chuoi 4 luot)' }}
 # Mỗi lần chạy quét 4 lượt cách nhau 1 giờ rồi tự gọi lần chạy tiếp theo, nên vẫn quét mỗi giờ
 # kể cả khi lịch "schedule" của GitHub bị trễ hoặc bỏ lượt. Lịch "schedule" chỉ còn là dự phòng.
+# Song song: sau mỗi lượt tìm của Claude (khoảng phút 41), Claude chạy workflow với "mot_luot" để bảng
+# cập nhật thêm 1 lần mà không cắt chuỗi đang chạy.
 on:
   schedule:
     - cron: "23 */6 * * *"  # dự phòng: nếu chuỗi tự chạy bị đứt thì lịch này khởi động lại
@@ -10,13 +13,17 @@ on:
         description: "Quét trang hashtag TikTok bằng Apify ngay (tốn credit Apify)"
         type: boolean
         default: false
+      mot_luot:
+        description: "Chỉ quét 1 lượt, không khởi động lại chuỗi mỗi giờ (Claude dùng sau mỗi lượt tìm)"
+        type: boolean
+        default: false
   repository_dispatch:
     types: [quet_tiep]
 permissions:
   contents: write
 concurrency:
-  group: quet
-  cancel-in-progress: true   # lần chạy mới thay lần đang chờ, không chạy chồng
+  group: ${{ inputs.mot_luot && 'quet-mot-luot' || 'quet' }}
+  cancel-in-progress: ${{ !inputs.mot_luot }}   # chuỗi mới thay chuỗi cũ; lượt lẻ không cắt chuỗi
 jobs:
   quet:
     runs-on: ubuntu-latest
@@ -27,27 +34,38 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q anthropic
-      - name: Quet moi gio (4 luot)
+      - name: Quet moi gio
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           APIFY_NGAY: ${{ inputs.apify_ngay }}
+          MOT_LUOT: ${{ inputs.mot_luot }}
         run: |
           git config user.name "bang-diem-bot"
           git config user.email "bot@users.noreply.github.com"
-          for i in 1 2 3 4; do
+          so_luot=4; [ "$MOT_LUOT" = "true" ] && so_luot=1
+          luu() {  # đẩy số liệu; nếu lượt quét khác vừa đẩy trước thì lấy bản mới nhất và quét lại trên đó
+            for t in 1 2 3; do
+              git add data.json kho.json
+              git diff --cached --quiet && return 0
+              git commit -q -m "Cap nhat so lieu" && git push -q && return 0
+              git fetch -q origin main && git reset -q --hard origin/main
+              APIFY_NGAY=false python quet.py || true
+            done
+            echo "push lỗi"
+          }
+          for i in $(seq 1 $so_luot); do
             bat_dau=$(date +%s)
-            git pull --rebase -q || true
+            git fetch -q origin main && git reset -q --hard origin/main
             python quet.py || echo "quet.py lỗi ở lượt $i"
-            git add data.json kho.json
-            git diff --cached --quiet || git commit -q -m "Cap nhat so lieu"
-            git push -q || (git pull --rebase -q && git push -q) || echo "push lỗi ở lượt $i"
+            luu
             APIFY_NGAY=false
             con=$(( 3600 - ($(date +%s) - bat_dau) ))
-            if [ $i -lt 4 ] && [ $con -gt 0 ]; then sleep $con; fi
+            if [ $i -lt $so_luot ] && [ $con -gt 0 ]; then sleep $con; fi
           done
       - name: Tu chay tiep
+        if: ${{ !inputs.mot_luot }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
