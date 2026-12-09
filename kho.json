@@ -1,89 +1,9 @@
 {
- "bai": {
-  "YouTube:MWhfljoGvbE": {
-   "khoa": "YouTube:MWhfljoGvbE",
-   "nen_tang": "YouTube",
-   "link": "https://www.youtube.com/watch?v=MWhfljoGvbE",
-   "nguoi_dang": "Bimbung ",
-   "tai_khoan": "UCd_H9VXbQ2PKe4j8QZ3B1vQ",
-   "tieu_de": "Thượng Hải Let Go – Hành trình mùa thu Hà Nội – Thượng Hải #CatCanhThuongHai",
-   "chu": "Thượng Hải Let Go – Hành trình mùa thu Hà Nội – Thượng Hải #CatCanhThuongHai Hành trình Hà Nội – Thượng Hải mùa thu: cây ngân hạnh lá vàng, Phố Đông Lục Gia Chủy, Tháp Kim Mậu, Tháp Thượng Hải 632m và đêm hội múa rồng, múa lân rực rỡ đèn lồng đỏ.\n\n#CatCanhThuongHai #HaNoiThuongHaiTour #Sunways #luhanhviet #ThuongHaiLetGo #study music #cozy study music #rain and piano #piano for studying #relaxing piano #focus music #rain sounds #sleep music #cozy ambience #lofi study #music for studying #calm piano #Bimbimbung Music",
-   "luc": "2026-12-08T10:41:28Z",
-   "share": 0,
-   "cmt": 0,
-   "like": 0,
-   "view": 276,
-   "thoi_luong": 48,
-   "anh": [
-    "https://i.ytimg.com/vi/MWhfljoGvbE/maxresdefault.jpg",
-    "https://i.ytimg.com/vi/MWhfljoGvbE/hq2.jpg"
-   ],
-   "chia_se_lai": false,
-   "mat": false,
-   "tung_hop_le": true,
-   "thay_dau": "2026-12-08T19:54:56+07:00",
-   "thay_cuoi": "2026-12-09T19:40:57+07:00"
-  },
-  "TikTok:7716930783860002056": {
-   "khoa": "TikTok:7716930783860002056",
-   "nen_tang": "TikTok",
-   "link": "https://www.tiktok.com/@nohello06/video/7716930783860002056",
-   "nguoi_dang": "nohello",
-   "tai_khoan": "nohello06",
-   "tieu_de": "#bimbung ",
-   "chu": "#bimbung  #bimbung",
-   "luc": "2026-12-08T13:52:52.000Z",
-   "share": 8,
-   "cmt": 0,
-   "like": 1,
-   "view": 187,
-   "thoi_luong": 0,
-   "anh": [
-    "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-i-photomode-sg/c31d8865ca554b42a7843197b8c0793a~tplv-photomode-image.jpeg?dr=9616&x-expires=1796965200&x-signature=60xQ51nkZrA6LPjvvDb7EuZef7E%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=9b759fb9&idc=useast5&ftpl=1"
-   ],
-   "chia_se_lai": false,
-   "tung_hop_le": true,
-   "thay_dau": "2026-12-08T23:35:08+07:00",
-   "thay_cuoi": "2026-12-09T12:18:22+07:00"
-  },
-  "TikTok:7717168208792456455": {
-   "khoa": "TikTok:7717168208792456455",
-   "nen_tang": "TikTok",
-   "link": "https://www.tiktok.com/@broielts/video/7717168208792456455",
-   "nguoi_dang": "Reading8.0thidoiten",
-   "tai_khoan": "broielts",
-   "tieu_de": "#bimbung ",
-   "chu": "#bimbung  #bimbung",
-   "luc": "2026-12-09T05:14:08.000Z",
-   "share": 0,
-   "cmt": 0,
-   "like": 0,
-   "view": 0,
-   "thoi_luong": 0,
-   "anh": [
-    "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-i-photomode-sg/2539146350a4425385def72956e6b9af~tplv-photomode-image.jpeg?dr=9616&x-expires=1796965200&x-signature=wtNq0Ds1dn%2Fb%2BfpOaw2jJGxr1Fg%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=9b759fb9&idc=useast5&ftpl=1"
-   ],
-   "chia_se_lai": false,
-   "tung_hop_le": true,
-   "thay_dau": "2026-12-09T12:46:32+07:00",
-   "thay_cuoi": "2026-12-09T12:46:32+07:00"
-  }
- },
+ "bai": {},
  "ai": {},
- "quet_cuoi": {
-  "YouTube": "2026-12-09T19:40:57+07:00",
-  "TikTok": "2026-12-09T12:09:35+07:00",
-  "Facebook": "2026-12-09T12:09:35+07:00"
- },
- "lan_goi": {
-  "TikTok": "2026-12-09T12:09:35+07:00",
-  "Facebook": "2026-12-09T12:09:35+07:00",
-  "TikTok link": "2026-12-09T12:18:22+07:00"
- },
- "thu_link": {
-  "7716930783860002056": "2026-12-09T12:18:22+07:00",
-  "7717168208792456455": "2026-12-09T12:46:32+07:00"
- },
+ "quet_cuoi": {},
+ "lan_goi": {},
+ "thu_link": {},
  "apify_tin_dung": {
   "da_dung_usd": 0.8823972707738017,
   "toi_da_usd": 5,
