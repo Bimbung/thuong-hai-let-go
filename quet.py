@@ -1,5 +1,6 @@
 """Bảng điểm Thượng Hải Let Go: tự tìm bài có hashtag trên YouTube, TikTok, Facebook, tự xét điều kiện, tính điểm, ghi data.json.
-- YouTube: YouTube Data API chính thức (YT_API_KEY), quét mỗi giờ.
+- YouTube: 10 phút/lần đọc trang youtube.com/hashtag (không tốn quota) và cập nhật số liệu qua YouTube Data API (YT_API_KEY);
+  tìm bằng API (100 đơn vị quota/lần) yt_tim_moi_phut phút/lần (mặc định 20) để không vượt 10.000 đơn vị/ngày.
 - TikTok, Facebook: tìm theo hashtag qua Apify (APIFY_TOKEN), mặc định 6 giờ một lần để tiết kiệm credit.
 - Ảnh: AI Claude xem ảnh bìa/khung hình, loại bài không phải cảnh Thượng Hải (ANTHROPIC_API_KEY, không có thì bỏ qua bước này).
 - Sheet (Google Form/BTC, tuỳ chọn): gộp link nhiều nền tảng của cùng 1 TVC, đổi tên đơn vị, đánh dấu Loại.
@@ -119,6 +120,15 @@ def yt_tim(cfg, yt=yt):
         token = kq.get("nextPageToken")
         if not token: break
     return ids
+
+def yt_trang_hashtag(cfg, lay=lay):  # trang youtube.com/hashtag/<tag>: không tốn quota, thấy video mới giữa 2 lần tìm bằng API
+    ids = []
+    for h in cfg["hashtag"]:
+        html = lay("https://www.youtube.com/hashtag/" + urllib.parse.quote(h.lstrip("#").lower()), timeout=30,
+                   headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+                            "Accept-Language": "vi,en;q=0.8"})
+        ids += re.findall(r'"videoId":"([A-Za-z0-9_-]{11})"', html)
+    return list(dict.fromkeys(ids))[:100]
 
 def yt_chi_tiet(ids, yt=yt):
     out = []
@@ -343,7 +353,14 @@ def cap_nhat(kho, ds, bay_gio, cfg, luu_het=False):
 def quet_youtube(cfg, kho, bay_gio, them=()):
     cu = [k.split(":", 1)[1] for k, b in kho["bai"].items() if b["nen_tang"] == "YouTube"]
     them = {i for i in them if i and i not in cu}  # link YouTube thí sinh/BTC gửi qua Sheet
-    ct = yt_chi_tiet(yt_tim(cfg) + cu + sorted(them))
+    tim, cuoi = [], tg(kho["lan_goi"].get("YouTube tim"))
+    if not cuoi or bay_gio - cuoi >= timedelta(minutes=cfg.get("yt_tim_moi_phut", 20) - 2):  # tìm bằng API tốn 100 quota/lần
+        kho["lan_goi"]["YouTube tim"] = bay_gio.isoformat(timespec="seconds")
+        try: tim = yt_tim(cfg)
+        except Exception as e: print("YouTube tìm bằng API lỗi:", e)
+    try: tim += yt_trang_hashtag(cfg)
+    except Exception as e: print("Trang hashtag YouTube lỗi:", e)
+    ct = yt_chi_tiet(tim + cu + sorted(them))
     thay = {v["id"] for v in ct}
     for i in cu:
         if i not in thay: kho["bai"]["YouTube:" + i]["mat"] = True  # bị xoá hoặc chuyển riêng tư
