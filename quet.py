@@ -12,6 +12,10 @@ VN = timezone(timedelta(hours=7))
 YT = "https://www.googleapis.com/youtube/v3/"
 UA = {"User-Agent": "Mozilla/5.0 (bang-diem)"}
 CO = ("co", "có", "x", "ok", "1", "yes", "true", "đủ", "du")
+GO = "(đã gỡ bài hoặc chuyển riêng tư)"  # Chrome/BTC ghi "gỡ" vào cột đủ hashtag khi mở bài không còn thấy
+
+def la_go(x):
+    return bool(re.match(r"(da )?(go|xoa|mat|an)\b|rieng tu|khong cong khai|khong con", bo_dau(x).strip()))
 
 # ---------- tiện ích ----------
 def lay(url, data=None, headers=None, timeout=60, raw=False):
@@ -180,6 +184,7 @@ def doc_sheet(cfg, lay=lay):
             tt_so=[so(cot(r, x + " tiktok")) for x in ("chia se", "binh luan", "like", "xem")],
             fb_so=[so(cot(r, x + " facebook")) for x in ("chia se", "binh luan", "like", "xem")],
             fb_ok=cot(r, "facebook du hashtag").lower() in CO, tt_ok=cot(r, "tiktok du hashtag").lower() in CO,
+            fb_go=la_go(cot(r, "facebook du hashtag")), tt_go=la_go(cot(r, "tiktok du hashtag")),
             loai=cot(r, "loai").strip(), loai_ly_do=cot(r, "ly do loai")))
     return out
 
@@ -230,7 +235,7 @@ def ly_do_loai(cfg, b, ai, quet_cuoi):
     if luc and not trong_han(cfg, luc): th.append("(đăng ngoài thời gian thi)")
     if b.get("chia_se_lai"): th.append("(chia sẻ lại bài người khác)")
     if cfg.get("chi_tinh_video") and la_anh(b.get("link")): th.append("(bài ảnh, không phải video TVC)")
-    if b.get("mat"): th.append("(không còn công khai)")
+    if b.get("mat"): th.append(GO)
     elif quet_cuoi and b.get("thay_cuoi") and tg(quet_cuoi) - tg(b["thay_cuoi"]) > timedelta(hours=cfg.get("mat_sau_gio", 26)):
         th.append("(không còn công khai hoặc đã bỏ hashtag)")
     if ai and ai.get("ok") is False: th.append("(AI: không phải cảnh Thượng Hải – " + ai.get("ly_do", "") + ")")
@@ -250,16 +255,17 @@ def dung(cfg, kho, sheet, bay_gio, diem_cu=None):
     nhom, da_dung = [], set()
     # 1) Sheet: mỗi dòng là 01 TVC; BTC dùng để gộp link nhiều nền tảng, đặt tên đơn vị, đánh dấu Loại
     for s in sheet:
-        g = dict(don_vi=s["don_vi"], noi_dung=s["noi_dung"], bai=[], tay=[], loai=s["loai"], loai_ly_do=s["loai_ly_do"], so_tay={})
+        g = dict(don_vi=s["don_vi"], noi_dung=s["noi_dung"], bai=[], tay=[], loai=s["loai"], loai_ly_do=s["loai_ly_do"], so_tay={}, go=set())
         for nt, link in (("YouTube", s["yt"]), ("TikTok", s["tt"]), ("Facebook", s["fb"])):
             if not link: continue
             k = next((chi_muc[x] for x in khoa_link(link) if x in chi_muc), None)
             if k:
                 if k not in da_dung: g["bai"].append(k); da_dung.add(k)
                 g["so_tay"][k] = s["tt_so"] if nt == "TikTok" else s["fb_so"] if nt == "Facebook" else [0, 0, 0, 0]
-            elif nt == "TikTok": g["tay"].append((nt, link, s["tt_so"], s["tt_ok"]))
-            elif nt == "Facebook": g["tay"].append((nt, link, s["fb_so"], s["fb_ok"]))
-            else: g["tay"].append((nt, link, [0, 0, 0, 0], False))
+                if s.get({"TikTok": "tt_go", "Facebook": "fb_go"}.get(nt, "")): g["go"].add(k)
+            elif nt == "TikTok": g["tay"].append((nt, link, s["tt_so"], s["tt_ok"], s.get("tt_go")))
+            elif nt == "Facebook": g["tay"].append((nt, link, s["fb_so"], s["fb_ok"], s.get("fb_go")))
+            else: g["tay"].append((nt, link, [0, 0, 0, 0], False, False))
         nhom.append(g)
     # 2) bài tự tìm theo hashtag: gộp vào TVC cùng tên tài khoản và cùng thời lượng (lệch <= 1 giây), mỗi nền tảng 01 bài
     for k in sorted(bai, key=lambda k: str(bai[k].get("luc") or "")):
@@ -275,7 +281,7 @@ def dung(cfg, kho, sheet, bay_gio, diem_cu=None):
             if cung_ten and khop_tl: gan = g; break
         if gan: gan["bai"].append(k)
         else: nhom.append(dict(don_vi=b.get("nguoi_dang") or b.get("tai_khoan") or b["nen_tang"], noi_dung=b.get("tieu_de", ""),
-                               bai=[k], tay=[], loai="", loai_ly_do="", so_tay={}))
+                               bai=[k], tay=[], loai="", loai_ly_do="", so_tay={}, go=set()))
         da_dung.add(k)
     # 3) tính điểm từng TVC
     tvc = []
@@ -284,12 +290,13 @@ def dung(cfg, kho, sheet, bay_gio, diem_cu=None):
         for k in g["bai"]:
             b = bai[k]
             th, luc = ly_do_loai(cfg, b, ai_kq.get(k), quet.get(b["nen_tang"]))
+            if k in g["go"] and GO not in th: th.append(GO)
             tay = g["so_tay"].get(k) or [0, 0, 0, 0]  # số Chrome/BTC ghi vào Sheet mỗi giờ: lấy số lớn hơn
             kenh.append(kenh_ra(b["nen_tang"], b.get("nguoi_dang", ""), b["link"], luc,
                                 [max(a, t) for a, t in zip([b["share"], b["cmt"], b["like"], b["view"]], tay)], th))
             if k not in ai_kq: ghi_chu.append(b["nen_tang"] + ": AI chưa kiểm ảnh")
-        for nt, link, s, ok in g["tay"]:  # link BTC điền tay, chưa tìm được qua hashtag
-            th = [] if ok else ["(chưa xác nhận hashtag)"]
+        for nt, link, s, ok, go in g["tay"]:  # link BTC điền tay, chưa tìm được qua hashtag
+            th = [GO] if go else [] if ok else ["(chưa xác nhận hashtag)"]
             luc = tt_luc(link) if nt == "TikTok" else None
             if luc and not trong_han(cfg, luc): th.append("(đăng ngoài thời gian thi)")
             if cfg.get("chi_tinh_video") and la_anh(link): th.append("(bài ảnh, không phải video TVC)")
@@ -383,7 +390,14 @@ def quet_apify(cfg, kho, bay_gio, token, apify=apify, ep=False, tt_links=()):
                                                    "shouldDownloadSlideshowImages": False, "shouldDownloadSubtitles": False}, token)
             ds = [b for b in (tu_tiktok(it) for it in tho) if b]
             cap_nhat(kho, ds, bay_gio, cfg, luu_het=True)
-            kq["TikTok theo link"] = f"{len(ds)}/{len(links)} bài"
+            go = []
+            for it in tho:  # bài đã biết mà Apify báo không tìm thấy / riêng tư: đánh dấu đã gỡ (lấy lại được thì tự xoá dấu)
+                loi = isinstance(it, dict) and str(it.get("error") or it.get("errorDescription") or "")
+                if not loi or not re.search(r"not.?found|private|unavailable|deleted|removed|exist|no longer|restricted", loi, re.I): continue
+                for i in re.findall(r"\d{15,}", json.dumps(it)):
+                    if "TikTok:" + i in kho["bai"] and kho["bai"]["TikTok:" + i].get("thay_cuoi") != luc:
+                        kho["bai"]["TikTok:" + i]["mat"] = True; go.append(i)
+            kq["TikTok theo link"] = f"{len(ds)}/{len(links)} bài" + (f", đã gỡ: {', '.join(sorted(set(go)))}" if go else "")
         except Exception as e:
             kq["TikTok theo link"] = "lỗi: " + str(e)[:200]
     return kq
