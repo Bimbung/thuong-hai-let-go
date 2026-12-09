@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-10T01:49:54+07:00",
+ "cap_nhat": "2026-12-10T01:59:54+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#bimbung"
@@ -150,26 +150,26 @@
    "co": false
   },
   {
-   "ma": "f-https://www.tiktok.com/@broielts/photo/7717168208792456455",
+   "ma": "f-https://www.tiktok.com/@broielts/video/7717168208792456455",
    "don_vi": "Reading8.0thidoiten (@broielts)",
    "noi_dung": "#bimbung (ảnh Thượng Hải)",
    "kenh": [
     {
      "nen_tang": "TikTok",
-     "nguoi_dang": "Reading8.0thidoiten (@broielts)",
-     "link": "https://www.tiktok.com/@broielts/photo/7717168208792456455",
+     "nguoi_dang": "Reading8.0thidoiten",
+     "link": "https://www.tiktok.com/@broielts/video/7717168208792456455",
      "luc": "09/12 12:14",
      "share": 0,
      "cmt": 0,
      "like": 0,
-     "view": 0,
+     "view": 3,
      "thieu": []
     }
    ],
    "share": 0,
    "cmt": 0,
    "like": 0,
-   "view": 0,
+   "view": 3,
    "diem": 0,
    "hop_le": true,
    "chinh_thuc": 0,
