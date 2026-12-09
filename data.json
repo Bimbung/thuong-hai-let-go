@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-09T14:23:57+07:00",
+ "cap_nhat": "2026-12-09T14:57:34+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#bimbung"
@@ -29,6 +29,42 @@
    "diem": 30,
    "hop_le": true,
    "chinh_thuc": 30,
+   "loai": false,
+   "phu": false,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 0,
+   "co": false
+  },
+  {
+   "ma": "f-https://www.facebook.com/reel/851196654380571/",
+   "don_vi": "Bhaudebu Glanz Tamang",
+   "noi_dung": "Nani ko vaccination #Bimbung",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Bhaudebu Glanz Tamang",
+     "link": "https://www.facebook.com/reel/851196654380571/",
+     "luc": "09/01 19:40",
+     "share": 0,
+     "cmt": 3,
+     "like": 0,
+     "view": 0,
+     "thieu": []
+    }
+   ],
+   "share": 0,
+   "cmt": 3,
+   "like": 0,
+   "view": 0,
+   "diem": 6,
+   "hop_le": true,
+   "chinh_thuc": 6,
    "loai": false,
    "phu": false,
    "khong_hang": false,
