@@ -82,7 +82,7 @@
       <p>Cộng dồn các nền tảng của cùng 1 TVC. Hệ thống tự tìm bài có hashtag trên YouTube, TikTok và Facebook bằng thanh tìm kiếm của từng nền tảng (cả bài video lẫn bài ảnh), tự xét điều kiện và chỉ đọc con số hiển thị công khai. Bảng cập nhật 10 phút/lần. YouTube không công khai lượt chia sẻ nên chia sẻ trên YouTube tính 0.</p>
       <p><b>Bắt buộc đủ các hashtag:</b></p>
       <div class="tags" id="tags"><span>#bimbung</span></div>
-      <p>Top 10 có hạng, từ hạng 11 trở đi hiện là “Không xếp hạng”. Tính <b>mọi bài video hoặc ảnh có #bimbung</b>, không giới hạn nội dung, đăng từ 00:00 ngày 01/01/2026 đến 23:59 ngày 07/01/2027. Mỗi đơn vị được đăng nhiều video. Xếp hạng bằng 01 video điểm cao nhất; cùng 1 video đăng nhiều nền tảng thì cộng tổng các nền tảng, không cộng dồn các video khác nhau.</p>
+      <p>Top 10 có hạng, từ hạng 11 trở đi hiện là “Không xếp hạng”. Tính <b>mọi bài video hoặc ảnh có #bimbung</b>, không giới hạn nội dung, đăng từ 00:00 ngày 01/01/2026 đến 23:59 ngày 07/01/2027. Mỗi đơn vị được đăng nhiều video. Xếp hạng bằng 01 video điểm cao nhất; cùng 1 video đăng nhiều nền tảng thì cộng tổng các nền tảng, không cộng dồn các video khác nhau. Mỗi tài khoản chỉ hiện 01 dòng trên bảng; các bài khác của tài khoản xem trong mục “bài khác”.</p>
     </div>
     <div class="card">
       <h3>Chống tài khoản clone</h3>
@@ -170,7 +170,11 @@ async function tai() {
     const tuoi = phut <= 0 ? 'vừa xong' : phut < 120 ? phut + ' phút trước' : phut < 2880 ? Math.round(phut / 60) + ' giờ trước' : Math.round(phut / 1440) + ' ngày trước';
     document.getElementById('capnhat').textContent = 'Cập nhật ' + t.toLocaleString('vi-VN', {hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', timeZone: 'Asia/Ho_Chi_Minh'}) + ' (' + tuoi + ')';
     const all = d.tvc || [], hop = all.filter(g => g.hop_le && !g.loai && !g.phu && !g.khong_hang), ngoai = all.filter(g => g.hop_le && !g.loai && !g.phu && g.khong_hang), loai = all.filter(g => g.loai), phu = all.filter(g => g.phu);
-    const k = [[fmt(hop.length + ngoai.length), 'video hợp lệ'], [fmt(all.filter(g => !g.hop_le).length), 'bài chưa hợp lệ'],
+    const tenChuan = s => (s || '').replace(/đ/g, 'd').replace(/Đ/g, 'D').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const khac = {};
+    for (const g of phu) (khac[tenChuan(g.don_vi)] = khac[tenChuan(g.don_vi)] || []).push(g);
+    const baiKhac = g => { const ds = khac[tenChuan(g.don_vi)] || []; return ds.length ? `<details><summary>+${ds.length} bài khác của tài khoản (không cộng điểm)</summary><div class="kenh">${ds.map(x => `<div>${esc(x.noi_dung)} · ${fmt(x.diem)} điểm</div>${links(x)}`).join('')}</div></details>` : ''; };
+    const k = [[fmt(hop.length + ngoai.length), 'tài khoản hợp lệ'], [fmt(all.filter(g => !g.hop_le).length), 'bài chưa hợp lệ'],
       [hop[0] ? fmt(hop[0].chinh_thuc) : '0', 'điểm cao nhất'], [fmt(hop.reduce((a, g) => a + g.view, 0)), 'lượt xem cộng dồn'],
       [fmt(all.filter(g => g.co).length), 'video có cờ đột biến']];
     document.getElementById('kpis').innerHTML = k.map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
@@ -184,11 +188,11 @@ async function tai() {
         const kenh = g.kenh.map(c => `${linkOf(c) ? `<a href="${esc(linkOf(c))}" target="_blank" rel="noopener">${esc(c.nen_tang)} ↗</a>` : esc(c.nen_tang)}${c.thieu.length ? ' (không tính: ' + esc(c.thieu.join(' ')) + ')' : ''}: 🔁${fmt(c.share)} 💬${fmt(c.cmt)} 👍${fmt(c.like)} 👁${fmt(c.view)}`).join('<br>');
         return `<tr class="${i < 2 ? 'top' : ''}"><td>${i + 1}</td>
           <td><b>${esc(g.don_vi)}</b>${g.co ? '<span class="flag">⚑ đột biến</span>' : ''}<div class="muted">${esc(g.noi_dung)}</div>${links(g)}
-          <details><summary>${g.kenh.length} nền tảng</summary><div class="kenh">${kenh}</div></details></td>
+          <details><summary>${g.kenh.length} nền tảng</summary><div class="kenh">${kenh}</div></details>${baiKhac(g)}</td>
           <td class="n">${fmt(g.share)}</td><td class="n">${fmt(g.cmt)}</td><td class="n">${fmt(g.like)}</td><td class="n hide-m">${fmt(g.view)}</td>
           <td class="n">${fmt(g.diem)}${g.tang ? `<div class="up">▲ ${fmt(g.tang)}</div>` : ''}</td>
           <td class="n"><span class="diem">${fmt(g.chinh_thuc)}</span>${kq}</td></tr>`;
-      }).join('') + ngoai.map(g => `<tr><td>–</td><td><b>${esc(g.don_vi)}</b><span class="flag">Không xếp hạng</span><div class="muted">${esc(g.noi_dung)}</div><div class="muted">Ngoài top 10</div>${links(g)}</td><td class="n">${fmt(g.share)}</td><td class="n">${fmt(g.cmt)}</td><td class="n">${fmt(g.like)}</td><td class="n hide-m">${fmt(g.view)}</td><td class="n">${fmt(g.diem)}</td><td class="n muted">–</td></tr>`).join('') + phu.map(g => `<tr><td>–</td><td><b>${esc(g.don_vi)}</b><span class="flag">Không xếp hạng</span><div class="muted">${esc(g.noi_dung)}</div><div class="muted">Mỗi đơn vị chỉ tính 01 video (bài điểm cao nhất)</div>${links(g)}</td><td class="n">${fmt(g.share)}</td><td class="n">${fmt(g.cmt)}</td><td class="n">${fmt(g.like)}</td><td class="n hide-m">${fmt(g.view)}</td><td class="n">${fmt(g.diem)}</td><td class="n muted">–</td></tr>`).join('') + loai.map(g => `<tr><td>–</td><td><b>${esc(g.don_vi)}</b><span class="flag bad">Loại</span><div class="muted">${esc((g.hau_kiem || {}).ghi_chu || 'Vi phạm quy định chống clone')}</div></td><td colspan="6"></td></tr>`).join('');
+      }).join('') + ngoai.map(g => `<tr><td>–</td><td><b>${esc(g.don_vi)}</b><span class="flag">Không xếp hạng</span><div class="muted">${esc(g.noi_dung)}</div><div class="muted">Ngoài top 10</div>${links(g)}${baiKhac(g)}</td><td class="n">${fmt(g.share)}</td><td class="n">${fmt(g.cmt)}</td><td class="n">${fmt(g.like)}</td><td class="n hide-m">${fmt(g.view)}</td><td class="n">${fmt(g.diem)}</td><td class="n muted">–</td></tr>`).join('') + loai.map(g => `<tr><td>–</td><td><b>${esc(g.don_vi)}</b><span class="flag bad">Loại</span><div class="muted">${esc((g.hau_kiem || {}).ghi_chu || 'Vi phạm quy định chống clone')}</div></td><td colspan="6"></td></tr>`).join('');
     }
     const chua = all.filter(g => !g.hop_le);
     for (const id of ['h-chua', 'n-chua', 'chua']) document.getElementById(id).style.display = chua.length ? '' : 'none';
