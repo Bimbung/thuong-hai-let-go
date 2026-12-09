@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-09T23:39:54+07:00",
+ "cap_nhat": "2026-12-09T23:42:24+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#bimbung"
@@ -258,6 +258,78 @@
    "co": false
   },
   {
+   "ma": "f-https://www.facebook.com/travelagentsvietnam/posts/pfbid0iPLghsYnQufKSSvuGb8bpsddZptcnPSbW9Eym4Kk3mX1iw7w8C78hhayJpnYgpLFl",
+   "don_vi": "Alex Tourist",
+   "noi_dung": "GOING TO SHANGHAI BUT FEELING LIKE WE'RE ON A CAMPING TRIP!",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Alex Tourist",
+     "link": "https://www.facebook.com/travelagentsvietnam/posts/pfbid0iPLghsYnQufKSSvuGb8bpsddZptcnPSbW9Eym4Kk3mX1iw7w8C78hhayJpnYgpLFl",
+     "luc": "09/12 21:41",
+     "share": 0,
+     "cmt": 0,
+     "like": 0,
+     "view": 0,
+     "thieu": []
+    }
+   ],
+   "share": 0,
+   "cmt": 0,
+   "like": 0,
+   "view": 0,
+   "diem": 0,
+   "hop_le": true,
+   "chinh_thuc": 0,
+   "loai": false,
+   "phu": false,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 0,
+   "co": false
+  },
+  {
+   "ma": "f-https://www.facebook.com/vietnambambootours/posts/pfbid0LrCHczXhZT4zxUSuoP7NRfCYXUi8T8LBmK3W54pLBbfiakL8Rh2gjUG3zqfVgBCRl",
+   "don_vi": "Vietnam Bamboo Tours",
+   "noi_dung": "21-Day Vietnam Grand Tour: Hanoi - Ninh Binh - Sapa - Ha Long Bay - Da Nang - Hoi An",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Vietnam Bamboo Tours",
+     "link": "https://www.facebook.com/vietnambambootours/posts/pfbid0LrCHczXhZT4zxUSuoP7NRfCYXUi8T8LBmK3W54pLBbfiakL8Rh2gjUG3zqfVgBCRl",
+     "luc": "09/12 22:23",
+     "share": 0,
+     "cmt": 0,
+     "like": 0,
+     "view": 0,
+     "thieu": []
+    }
+   ],
+   "share": 0,
+   "cmt": 0,
+   "like": 0,
+   "view": 0,
+   "diem": 0,
+   "hop_le": true,
+   "chinh_thuc": 0,
+   "loai": false,
+   "phu": false,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 0,
+   "co": false
+  },
+  {
    "ma": "f-https://www.facebook.com/luhanhtreviet/posts/pfbid02jX5ogezwrniE8RPzCka6dx5ojixCiDRKnDQXVxF8cm14io2KWFgs4DuwAnTG6dr6l",
    "don_vi": "Lữ hành Tre Việt",
    "noi_dung": "Cay ngân hạnh Thượng Hải: đi những nơi bạn chưa từng đến #bimbung",
@@ -319,44 +391,6 @@
    "chinh_thuc": 1,
    "loai": false,
    "phu": true,
-   "khong_hang": false,
-   "hau_kiem": {
-    "da_kiem": false,
-    "rac": 0,
-    "clone": 0,
-    "ghi_chu": ""
-   },
-   "tang": 0,
-   "co": false
-  },
-  {
-   "ma": "f-https://www.facebook.com/travelagentsvietnam/posts/pfbid0iPLghsYnQufKSSvuGb8bpsddZptcnPSbW9Eym4Kk3mX1iw7w8C78hhayJpnYgpLFl",
-   "don_vi": "Alex Tourist",
-   "noi_dung": "GOING TO SHANGHAI BUT FEELING LIKE WE'RE ON A CAMPING TRIP!",
-   "kenh": [
-    {
-     "nen_tang": "Facebook",
-     "nguoi_dang": "Alex Tourist",
-     "link": "https://www.facebook.com/travelagentsvietnam/posts/pfbid0iPLghsYnQufKSSvuGb8bpsddZptcnPSbW9Eym4Kk3mX1iw7w8C78hhayJpnYgpLFl",
-     "luc": "",
-     "share": 0,
-     "cmt": 0,
-     "like": 0,
-     "view": 0,
-     "thieu": [
-      "(chưa xác nhận hashtag)"
-     ]
-    }
-   ],
-   "share": 0,
-   "cmt": 0,
-   "like": 0,
-   "view": 0,
-   "diem": 0,
-   "hop_le": false,
-   "chinh_thuc": 0,
-   "loai": false,
-   "phu": false,
    "khong_hang": false,
    "hau_kiem": {
     "da_kiem": false,
