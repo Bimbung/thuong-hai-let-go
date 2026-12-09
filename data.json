@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-09T20:46:41+07:00",
+ "cap_nhat": "2026-12-09T20:55:10+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#bimbung"
@@ -211,6 +211,78 @@
    "chinh_thuc": 0,
    "loai": false,
    "phu": false,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 0,
+   "co": false
+  },
+  {
+   "ma": "f-https://www.facebook.com/luhanhtreviet/posts/pfbid02jX5ogezwrniE8RPzCka6dx5ojixCiDRKnDQXVxF8cm14io2KWFgs4DuwAnTG6dr6l",
+   "don_vi": "Lữ hành Tre Việt",
+   "noi_dung": "Cay ngân hạnh Thượng Hải: đi những nơi bạn chưa từng đến #bimbung",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Lữ hành Tre Việt",
+     "link": "https://www.facebook.com/luhanhtreviet/posts/pfbid02jX5ogezwrniE8RPzCka6dx5ojixCiDRKnDQXVxF8cm14io2KWFgs4DuwAnTG6dr6l",
+     "luc": "28/11 21:57",
+     "share": 0,
+     "cmt": 0,
+     "like": 1,
+     "view": 0,
+     "thieu": []
+    }
+   ],
+   "share": 0,
+   "cmt": 0,
+   "like": 1,
+   "view": 0,
+   "diem": 1,
+   "hop_le": true,
+   "chinh_thuc": 1,
+   "loai": false,
+   "phu": true,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 0,
+   "co": false
+  },
+  {
+   "ma": "f-https://www.facebook.com/reel/28668475289497707",
+   "don_vi": "Lữ hành Tre Việt",
+   "noi_dung": "Tour Hàng Châu – Tô Châu – Thượng Hải 6 ngày 5 đêm (reel)",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Lữ hành Tre Việt",
+     "link": "https://www.facebook.com/reel/28668475289497707",
+     "luc": "03/12 20:49",
+     "share": 0,
+     "cmt": 0,
+     "like": 1,
+     "view": 0,
+     "thieu": []
+    }
+   ],
+   "share": 0,
+   "cmt": 0,
+   "like": 1,
+   "view": 0,
+   "diem": 1,
+   "hop_le": true,
+   "chinh_thuc": 1,
+   "loai": false,
+   "phu": true,
    "khong_hang": false,
    "hau_kiem": {
     "da_kiem": false,
