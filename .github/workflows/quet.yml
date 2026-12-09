@@ -1,28 +1,58 @@
 name: Quet bai du thi moi gio
+# Mỗi lần chạy quét 4 lượt cách nhau 1 giờ rồi tự gọi lần chạy tiếp theo, nên vẫn quét mỗi giờ
+# kể cả khi lịch "schedule" của GitHub bị trễ hoặc bỏ lượt. Lịch "schedule" chỉ còn là dự phòng.
 on:
   schedule:
-    - cron: "23 * * * *"  # mỗi giờ, phút thứ 23
-  workflow_dispatch: {}   # cho phép bấm chạy tay
+    - cron: "23 */6 * * *"  # dự phòng: nếu chuỗi tự chạy bị đứt thì lịch này khởi động lại
+  workflow_dispatch:         # bấm Run workflow: quét ngay rồi tiếp tục mỗi giờ
+    inputs:
+      apify_ngay:
+        description: "Quét trang hashtag TikTok bằng Apify ngay (tốn credit Apify)"
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [quet_tiep]
 permissions:
   contents: write
-concurrency: quet
+concurrency:
+  group: quet
+  cancel-in-progress: true   # lần chạy mới thay lần đang chờ, không chạy chồng
 jobs:
   quet:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q anthropic
-      - run: python quet.py
+      - name: Quet moi gio (4 luot)
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      - run: |
+          APIFY_NGAY: ${{ inputs.apify_ngay }}
+        run: |
           git config user.name "bang-diem-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data.json kho.json
-          git diff --cached --quiet || (git commit -m "Cap nhat so lieu" && git pull --rebase -q && git push)
+          for i in 1 2 3 4; do
+            bat_dau=$(date +%s)
+            git pull --rebase -q || true
+            python quet.py || echo "quet.py lỗi ở lượt $i"
+            git add data.json kho.json
+            git diff --cached --quiet || git commit -q -m "Cap nhat so lieu"
+            git push -q || (git pull --rebase -q && git push -q) || echo "push lỗi ở lượt $i"
+            APIFY_NGAY=false
+            con=$(( 3600 - ($(date +%s) - bat_dau) ))
+            if [ $i -lt 4 ] && [ $con -gt 0 ]; then sleep $con; fi
+          done
+      - name: Tu chay tiep
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python -c "import json,sys;from datetime import datetime,timedelta,timezone;c=json.load(open('config.json'));sys.exit(0 if datetime.now(timezone.utc)<datetime.fromisoformat(c['chot'])+timedelta(days=3) else 1)"; then
+            gh api repos/${{ github.repository }}/dispatches -f event_type=quet_tiep
+          else
+            echo "Hết hạn cuộc thi: dừng tự chạy"
+          fi
