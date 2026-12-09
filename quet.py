@@ -14,6 +14,10 @@ UA = {"User-Agent": "Mozilla/5.0 (bang-diem)"}
 CO = ("co", "có", "x", "ok", "1", "yes", "true", "đủ", "du")
 GO = "(đã gỡ bài hoặc chuyển riêng tư)"  # Chrome/BTC ghi "gỡ" vào cột đủ hashtag khi mở bài không còn thấy
 
+def ngay_vn(x):  # "dd/mm/yyyy[ hh:mm[:ss]]" (ngày đăng bài Facebook do Chrome/BTC ghi) -> datetime giờ VN
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})(?:\D+(\d{1,2}):(\d{2}))?", (x or "").strip())
+    return datetime(int(m[3]), int(m[2]), int(m[1]), int(m[4] or 0), int(m[5] or 0), tzinfo=timezone(timedelta(hours=7))) if m else None
+
 def la_go(x):
     return bool(re.match(r"(da )?(go|xoa|mat|an)\b|rieng tu|khong cong khai|khong con", bo_dau(x).strip()))
 
@@ -184,7 +188,7 @@ def doc_sheet(cfg, lay=lay):
             tt_so=[so(cot(r, x + " tiktok")) for x in ("chia se", "binh luan", "like", "xem")],
             fb_so=[so(cot(r, x + " facebook")) for x in ("chia se", "binh luan", "like", "xem")],
             fb_ok=cot(r, "facebook du hashtag").lower() in CO, tt_ok=cot(r, "tiktok du hashtag").lower() in CO,
-            fb_go=la_go(cot(r, "facebook du hashtag")), tt_go=la_go(cot(r, "tiktok du hashtag")),
+            fb_go=la_go(cot(r, "facebook du hashtag")), tt_go=la_go(cot(r, "tiktok du hashtag")), ngay_dang=ngay_vn(cot(r, "ngay dang")),
             loai=cot(r, "loai").strip(), loai_ly_do=cot(r, "ly do loai")))
     return out
 
@@ -247,7 +251,8 @@ def kenh_ra(nt, nguoi, link, luc, s, th):
 
 # ---------- dựng bảng ----------
 def dung(cfg, kho, sheet, bay_gio, diem_cu=None):
-    bai, ai_kq, quet = kho.get("bai", {}), kho.get("ai", {}), kho.get("quet_cuoi", {})
+    bai, quet = kho.get("bai", {}), kho.get("quet_cuoi", {})
+    ai_kq = kho.get("ai", {}) if cfg.get("ai_kiem_anh", True) else {}  # tắt ai_kiem_anh: không xét nội dung ảnh
     diem_cu = diem_cu or {}
     chi_muc = {}
     for k, b in bai.items():
@@ -263,9 +268,9 @@ def dung(cfg, kho, sheet, bay_gio, diem_cu=None):
                 if k not in da_dung: g["bai"].append(k); da_dung.add(k)
                 g["so_tay"][k] = s["tt_so"] if nt == "TikTok" else s["fb_so"] if nt == "Facebook" else [0, 0, 0, 0]
                 if s.get({"TikTok": "tt_go", "Facebook": "fb_go"}.get(nt, "")): g["go"].add(k)
-            elif nt == "TikTok": g["tay"].append((nt, link, s["tt_so"], s["tt_ok"], s.get("tt_go")))
-            elif nt == "Facebook": g["tay"].append((nt, link, s["fb_so"], s["fb_ok"], s.get("fb_go")))
-            else: g["tay"].append((nt, link, [0, 0, 0, 0], False, False))
+            elif nt == "TikTok": g["tay"].append((nt, link, s["tt_so"], s["tt_ok"], s.get("tt_go"), None))
+            elif nt == "Facebook": g["tay"].append((nt, link, s["fb_so"], s["fb_ok"], s.get("fb_go"), s.get("ngay_dang")))
+            else: g["tay"].append((nt, link, [0, 0, 0, 0], False, False, None))
         nhom.append(g)
     # 2) bài tự tìm theo hashtag: gộp vào TVC cùng tên tài khoản và cùng thời lượng (lệch <= 1 giây), mỗi nền tảng 01 bài
     for k in sorted(bai, key=lambda k: str(bai[k].get("luc") or "")):
@@ -294,10 +299,10 @@ def dung(cfg, kho, sheet, bay_gio, diem_cu=None):
             tay = g["so_tay"].get(k) or [0, 0, 0, 0]  # số Chrome/BTC ghi vào Sheet mỗi giờ: lấy số lớn hơn
             kenh.append(kenh_ra(b["nen_tang"], b.get("nguoi_dang", ""), b["link"], luc,
                                 [max(a, t) for a, t in zip([b["share"], b["cmt"], b["like"], b["view"]], tay)], th))
-            if k not in ai_kq: ghi_chu.append(b["nen_tang"] + ": AI chưa kiểm ảnh")
-        for nt, link, s, ok, go in g["tay"]:  # link BTC điền tay, chưa tìm được qua hashtag
+            if k not in ai_kq and cfg.get("ai_kiem_anh", True): ghi_chu.append(b["nen_tang"] + ": AI chưa kiểm ảnh")
+        for nt, link, s, ok, go, ngay in g["tay"]:  # link BTC điền tay, chưa tìm được qua hashtag
             th = [GO] if go else [] if ok else ["(chưa xác nhận hashtag)"]
-            luc = tt_luc(link) if nt == "TikTok" else None
+            luc = tt_luc(link) if nt == "TikTok" else ngay
             if luc and not trong_han(cfg, luc): th.append("(đăng ngoài thời gian thi)")
             if cfg.get("chi_tinh_video") and la_anh(link): th.append("(bài ảnh, không phải video TVC)")
             kenh.append(kenh_ra(nt, g["don_vi"], link, luc, s, th))
