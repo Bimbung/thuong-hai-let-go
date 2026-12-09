@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-09T22:59:54+07:00",
+ "cap_nhat": "2026-12-09T23:09:54+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#bimbung"
@@ -319,6 +319,44 @@
    "chinh_thuc": 1,
    "loai": false,
    "phu": true,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 0,
+   "co": false
+  },
+  {
+   "ma": "f-https://www.facebook.com/travelagentsvietnam/posts/pfbid0iPLghsYnQufKSSvuGb8bpsddZptcnPSbW9Eym4Kk3mX1iw7w8C78hhayJpnYgpLFl",
+   "don_vi": "Alex Tourist",
+   "noi_dung": "GOING TO SHANGHAI BUT FEELING LIKE WE'RE ON A CAMPING TRIP!",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Alex Tourist",
+     "link": "https://www.facebook.com/travelagentsvietnam/posts/pfbid0iPLghsYnQufKSSvuGb8bpsddZptcnPSbW9Eym4Kk3mX1iw7w8C78hhayJpnYgpLFl",
+     "luc": "",
+     "share": 0,
+     "cmt": 0,
+     "like": 0,
+     "view": 0,
+     "thieu": [
+      "(chưa xác nhận hashtag)"
+     ]
+    }
+   ],
+   "share": 0,
+   "cmt": 0,
+   "like": 0,
+   "view": 0,
+   "diem": 0,
+   "hop_le": false,
+   "chinh_thuc": 0,
+   "loai": false,
+   "phu": false,
    "khong_hang": false,
    "hau_kiem": {
     "da_kiem": false,
