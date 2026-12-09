@@ -22,7 +22,7 @@
    "mat": false,
    "tung_hop_le": true,
    "thay_dau": "2026-12-08T19:54:56+07:00",
-   "thay_cuoi": "2026-12-09T12:27:09+07:00"
+   "thay_cuoi": "2026-12-09T12:46:32+07:00"
   },
   "TikTok:7716930783860002056": {
    "khoa": "TikTok:7716930783860002056",
@@ -45,11 +45,33 @@
    "tung_hop_le": true,
    "thay_dau": "2026-12-08T23:35:08+07:00",
    "thay_cuoi": "2026-12-09T12:18:22+07:00"
+  },
+  "TikTok:7717168208792456455": {
+   "khoa": "TikTok:7717168208792456455",
+   "nen_tang": "TikTok",
+   "link": "https://www.tiktok.com/@broielts/video/7717168208792456455",
+   "nguoi_dang": "Reading8.0thidoiten",
+   "tai_khoan": "broielts",
+   "tieu_de": "#bimbung ",
+   "chu": "#bimbung  #bimbung",
+   "luc": "2026-12-09T05:14:08.000Z",
+   "share": 0,
+   "cmt": 0,
+   "like": 0,
+   "view": 0,
+   "thoi_luong": 0,
+   "anh": [
+    "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-i-photomode-sg/2539146350a4425385def72956e6b9af~tplv-photomode-image.jpeg?dr=9616&x-expires=1796965200&x-signature=wtNq0Ds1dn%2Fb%2BfpOaw2jJGxr1Fg%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=9b759fb9&idc=useast5&ftpl=1"
+   ],
+   "chia_se_lai": false,
+   "tung_hop_le": true,
+   "thay_dau": "2026-12-09T12:46:32+07:00",
+   "thay_cuoi": "2026-12-09T12:46:32+07:00"
   }
  },
  "ai": {},
  "quet_cuoi": {
-  "YouTube": "2026-12-09T12:27:09+07:00",
+  "YouTube": "2026-12-09T12:46:32+07:00",
   "TikTok": "2026-12-09T12:09:35+07:00",
   "Facebook": "2026-12-09T12:09:35+07:00"
  },
@@ -59,6 +81,7 @@
   "TikTok link": "2026-12-09T12:18:22+07:00"
  },
  "thu_link": {
-  "7716930783860002056": "2026-12-09T12:18:22+07:00"
+  "7716930783860002056": "2026-12-09T12:18:22+07:00",
+  "7717168208792456455": "2026-12-09T12:46:32+07:00"
  }
 }
