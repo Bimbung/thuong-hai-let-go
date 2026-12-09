@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-09T13:12:18+07:00",
+ "cap_nhat": "2026-12-09T13:22:05+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#bimbung"
@@ -51,6 +51,42 @@
      "nguoi_dang": "Reading8.0thidoiten",
      "link": "https://www.tiktok.com/@broielts/video/7717168208792456455",
      "luc": "09/12 12:14",
+     "share": 0,
+     "cmt": 0,
+     "like": 0,
+     "view": 0,
+     "thieu": []
+    }
+   ],
+   "share": 0,
+   "cmt": 0,
+   "like": 0,
+   "view": 0,
+   "diem": 0,
+   "hop_le": true,
+   "chinh_thuc": 0,
+   "loai": false,
+   "phu": false,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 0,
+   "co": false
+  },
+  {
+   "ma": "f-https://www.facebook.com/buigia.hung.5832/posts/pfbid032ww2vYptr6wCZehkPfNGngU5pr5vCLibSbt7U9e7LUJuwkfFTdR9BReeLsMrm17Xl",
+   "don_vi": "Hưng Bùi",
+   "noi_dung": "#bimbung (chia sẻ lại bài của mình trong nhóm giày bóng rổ)",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Hưng Bùi",
+     "link": "https://www.facebook.com/buigia.hung.5832/posts/pfbid032ww2vYptr6wCZehkPfNGngU5pr5vCLibSbt7U9e7LUJuwkfFTdR9BReeLsMrm17Xl",
+     "luc": "05/07 12:45",
      "share": 0,
      "cmt": 0,
      "like": 0,
@@ -169,44 +205,6 @@
      "view": 187,
      "thieu": [
       "(đã gỡ bài hoặc chuyển riêng tư)"
-     ]
-    }
-   ],
-   "share": 0,
-   "cmt": 0,
-   "like": 0,
-   "view": 0,
-   "diem": 0,
-   "hop_le": false,
-   "chinh_thuc": 0,
-   "loai": false,
-   "phu": false,
-   "khong_hang": false,
-   "hau_kiem": {
-    "da_kiem": false,
-    "rac": 0,
-    "clone": 0,
-    "ghi_chu": ""
-   },
-   "tang": 0,
-   "co": false
-  },
-  {
-   "ma": "f-https://www.facebook.com/buigia.hung.5832/posts/pfbid032ww2vYptr6wCZehkPfNGngU5pr5vCLibSbt7U9e7LUJuwkfFTdR9BReeLsMrm17Xl",
-   "don_vi": "Hưng Bùi",
-   "noi_dung": "#bimbung (chia sẻ lại bài của mình trong nhóm giày bóng rổ)",
-   "kenh": [
-    {
-     "nen_tang": "Facebook",
-     "nguoi_dang": "Hưng Bùi",
-     "link": "https://www.facebook.com/buigia.hung.5832/posts/pfbid032ww2vYptr6wCZehkPfNGngU5pr5vCLibSbt7U9e7LUJuwkfFTdR9BReeLsMrm17Xl",
-     "luc": "05/07 12:45",
-     "share": 0,
-     "cmt": 0,
-     "like": 0,
-     "view": 0,
-     "thieu": [
-      "(đăng ngoài thời gian thi)"
      ]
     }
    ],
