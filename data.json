@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-09T21:19:55+07:00",
+ "cap_nhat": "2026-12-09T21:29:55+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#bimbung"
@@ -195,6 +195,42 @@
      "nguoi_dang": "Hưng Bùi",
      "link": "https://www.facebook.com/buigia.hung.5832/posts/pfbid032ww2vYptr6wCZehkPfNGngU5pr5vCLibSbt7U9e7LUJuwkfFTdR9BReeLsMrm17Xl",
      "luc": "05/07 12:45",
+     "share": 0,
+     "cmt": 0,
+     "like": 0,
+     "view": 0,
+     "thieu": []
+    }
+   ],
+   "share": 0,
+   "cmt": 0,
+   "like": 0,
+   "view": 0,
+   "diem": 0,
+   "hop_le": true,
+   "chinh_thuc": 0,
+   "loai": false,
+   "phu": false,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 0,
+   "co": false
+  },
+  {
+   "ma": "f-https://www.facebook.com/AlexBuiTourist/posts/pfbid0sF4irTTjJZCKd2SU5fjiKYbAiBu7kKfkBWbYxKkTwahk3T1RAMHTtyqehwzNkyJHl",
+   "don_vi": "Alex Bui",
+   "noi_dung": "The 6-day, 5-night Hangzhou – Suzhou – Shanghai tour is a signature journey",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Alex Bui",
+     "link": "https://www.facebook.com/AlexBuiTourist/posts/pfbid0sF4irTTjJZCKd2SU5fjiKYbAiBu7kKfkBWbYxKkTwahk3T1RAMHTtyqehwzNkyJHl",
+     "luc": "",
      "share": 0,
      "cmt": 0,
      "like": 0,
