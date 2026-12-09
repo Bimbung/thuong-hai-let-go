@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-09T19:24:30+07:00",
+ "cap_nhat": "2026-12-09T19:40:57+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#bimbung"
@@ -65,6 +65,42 @@
    "diem": 6,
    "hop_le": true,
    "chinh_thuc": 6,
+   "loai": false,
+   "phu": false,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 0,
+   "co": false
+  },
+  {
+   "ma": "f-https://www.facebook.com/luhanhtreviet/posts/pfbid0Mfoy67xLVLxaqsuWY3whw7c8mp27c3XJNjKhZiztAqS7eENWuHntQAJm8gkNKV9Wl",
+   "don_vi": "Lữ hành Tre Việt",
+   "noi_dung": "Thượng Hải – Ô Trấn – Hàng Châu – 6 Ngày 5 Đêm (tour, #bimbung)",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Lữ hành Tre Việt",
+     "link": "https://www.facebook.com/luhanhtreviet/posts/pfbid0Mfoy67xLVLxaqsuWY3whw7c8mp27c3XJNjKhZiztAqS7eENWuHntQAJm8gkNKV9Wl",
+     "luc": "04/12 12:45",
+     "share": 0,
+     "cmt": 0,
+     "like": 1,
+     "view": 0,
+     "thieu": []
+    }
+   ],
+   "share": 0,
+   "cmt": 0,
+   "like": 1,
+   "view": 0,
+   "diem": 1,
+   "hop_le": true,
+   "chinh_thuc": 1,
    "loai": false,
    "phu": false,
    "khong_hang": false,
