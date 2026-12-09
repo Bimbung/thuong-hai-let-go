@@ -422,6 +422,15 @@ def main():
             print("YouTube lỗi:", e, chi_tiet)
     ep = os.environ.get("APIFY_NGAY") == "true"  # bấm Run workflow và tick "apify_ngay": quét Apify ngay, không chờ đến hạn
     print("Apify:", quet_apify(cfg, kho, bay_gio, os.environ.get("APIFY_TOKEN"), ep=ep, tt_links=[s["tt"] for s in sheet]))
+    if os.environ.get("APIFY_TOKEN"):  # ghi lại tín dụng Apify đã dùng trong tháng (gói free $5) để theo dõi
+        try:
+            lim = json.loads(lay("https://api.apify.com/v2/users/me/limits", headers={"Authorization": "Bearer " + os.environ["APIFY_TOKEN"]}))["data"]
+            kho["apify_tin_dung"] = dict(da_dung_usd=(lim.get("current") or {}).get("monthlyUsageUsd"),
+                                         toi_da_usd=(lim.get("limits") or {}).get("maxMonthlyUsageUsd"),
+                                         chu_ky=lim.get("monthlyUsageCycle"), luc=bay_gio.isoformat(timespec="seconds"))
+            print("Apify tín dụng:", kho["apify_tin_dung"])
+        except Exception as e:
+            print("Apify tín dụng lỗi:", e)
     if os.environ.get("ANTHROPIC_API_KEY") and cfg.get("ai_kiem_anh", True):
         dem = 0  # mỗi bài kiểm 01 lần, tối đa ai_toi_da bài mỗi lượt
         for k, b in kho["bai"].items():
