@@ -1,10 +1,46 @@
 {
- "cap_nhat": "2026-12-09T12:18:22+07:00",
+ "cap_nhat": "2026-12-09T12:27:09+07:00",
  "chot": "2027-01-07T23:59:59+07:00",
  "hashtag": [
   "#bimbung"
  ],
  "tvc": [
+  {
+   "ma": "f-https://www.facebook.com/reel/1681253580203856/",
+   "don_vi": "Bui Van Ha",
+   "noi_dung": "Hi Shang Hai – Hành trình famtrip HAN PGV với Sun PhuQuoc Airways",
+   "kenh": [
+    {
+     "nen_tang": "Facebook",
+     "nguoi_dang": "Bui Van Ha",
+     "link": "https://www.facebook.com/reel/1681253580203856/",
+     "luc": "",
+     "share": 0,
+     "cmt": 15,
+     "like": 0,
+     "view": 0,
+     "thieu": []
+    }
+   ],
+   "share": 0,
+   "cmt": 15,
+   "like": 0,
+   "view": 0,
+   "diem": 30,
+   "hop_le": true,
+   "chinh_thuc": 30,
+   "loai": false,
+   "phu": false,
+   "khong_hang": false,
+   "hau_kiem": {
+    "da_kiem": false,
+    "rac": 0,
+    "clone": 0,
+    "ghi_chu": ""
+   },
+   "tang": 0,
+   "co": false
+  },
   {
    "ma": "f-https://www.tiktok.com/@nohello06/video/7716930783860002056",
    "don_vi": "nohello (@nohello06)",
